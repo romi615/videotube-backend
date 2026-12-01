@@ -34,7 +34,7 @@ const registerUser = asyncHandler(async (req, res) => {
   ) {
     throw new ApiError(
       400,
-      "All fields (fullName, email, username, password) are required to register!"
+      "All fields (fullname, email, username, password) are required to register!"
     );
   }
 
@@ -103,13 +103,6 @@ const registerUser = asyncHandler(async (req, res) => {
 });
 
 const loginUser = asyncHandler(async (req, res) => {
-  // req body->data
-  // username or email
-  // find the user
-  // password
-  // access and refresh token
-  // send cookie
-
   // 1. Extract credentials from the request body
   // Users can log in using either their email or username alongside their password
   const { email, username, password } = req.body;
@@ -153,7 +146,7 @@ const loginUser = asyncHandler(async (req, res) => {
 
   // 7. Fetch the logged-in user document again, explicitly excluding sensitive fields
   // We never want to send the hashed password or refresh token inside the JSON body
-  const loggedInUser = await User.findOne(user._id).select(
+  const loggedInUser = await User.findById(user._id).select(
     "-password -refreshToken"
   );
 
@@ -221,25 +214,19 @@ const logoutUser = asyncHandler(async (req, res) => {
 });
 
 const refreshAccessToken = asyncHandler(async (req, res) => {
-  // 1. Extract the incoming refresh token
-  // Web browsers send it automatically via cookies; mobile/API clients may send it in req.body
   const incomingRefreshToken =
     req.cookies.refreshToken || req.body.refreshToken;
 
-  // 2. Reject the request immediately if no refresh token was provided
   if (!incomingRefreshToken) {
     throw new ApiError(401, "Unauthorized request: Refresh token is missing!");
   }
 
   try {
-    // 3. Cryptographically verify the incoming refresh token using the secret key
-    // If the token is expired or tampered with, jwt.verify() throws an error caught below
     const decodedToken = jwt.verify(
       incomingRefreshToken,
       process.env.REFRESH_TOKEN_SECRET
     );
 
-    // 4. Look up the user associated with the decoded token's payload (_id)
     const user = await User.findById(decodedToken?._id);
 
     if (!user) {
@@ -249,9 +236,6 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
       );
     }
 
-    // 5. Security Check (Token Reuse / Rotation Detection):
-    // Compare the incoming token with the active refreshToken stored in the database.
-    // If they don't match, the token was either invalidated on logout or already rotated.
     if (incomingRefreshToken !== user?.refreshToken) {
       throw new ApiError(
         401,
@@ -259,20 +243,14 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
       );
     }
 
-    // 6. Generate a brand-new pair of Access and Refresh tokens
-    // Rotating the refresh token ensures each refresh token is single-use
     const { accessToken, newRefreshToken } =
       await generateAccessAndRefreshTokens(user._id);
 
-    // 7. Configure strict cookie security options
-    // httpOnly: prevents client-side JS from reading the cookie (XSS protection)
-    // secure: ensures cookies are transmitted strictly over HTTPS
     const options = {
       httpOnly: true,
       secure: true,
     };
 
-    // 8. Set the updated HTTP-only cookies and return the new tokens in the JSON payload
     return res
       .status(200)
       .cookie("accessToken", accessToken, options)
@@ -285,8 +263,6 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
         )
       );
   } catch (error) {
-    // 9. Catch JWT verification errors (e.g., TokenExpiredError, JsonWebTokenError)
-    // or re-throw any ApiError created inside the try block
     throw new ApiError(
       401,
       error?.message || "Invalid or expired refresh token! Please log in again."
