@@ -10,8 +10,97 @@ import {
 } from "../utils/cloudinary.js";
 
 const getAllVideos = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 10, query, sortBy, sortType, userId } = req.query;
-  //TODO: get all videos based on query, sort, pagination
+  const {
+    page = 1,
+    limit = 10,
+    query,
+    sortBy = "createdAt",
+    sortType = "desc",
+    userId,
+  } = req.query;
+
+  const pipeline = [];
+
+  // 1. Filter by userId if provided
+  if (userId) {
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      throw new ApiError(400, "Invalid userId format");
+    }
+    pipeline.push({
+      $match: {
+        owner: new mongoose.Types.ObjectId(userId),
+      },
+    });
+  }
+
+  // 2. Search query filter (title or description)
+  if (query) {
+    pipeline.push({
+      $match: {
+        $or: [
+          { title: { $regex: query, $options: "i" } },
+          { description: { $regex: query, $options: "i" } },
+        ],
+      },
+    });
+  }
+
+  // 3. Only fetch published videos
+  pipeline.push({
+    $match: {
+      isPublished: true,
+    },
+  });
+
+  // 4. Sort stage
+  const sortCriteria = {};
+  sortCriteria[sortBy] = sortType === "asc" ? 1 : -1;
+  pipeline.push({
+    $sort: sortCriteria,
+  });
+
+  // 5. Lookup owner details
+  pipeline.push({
+    $lookup: {
+      from: "users",
+      localField: "owner",
+      foreignField: "_id",
+      as: "owner",
+      pipeline: [
+        {
+          $project: {
+            username: 1,
+            fullName: 1,
+            avatar: 1,
+          },
+        },
+      ],
+    },
+  });
+
+  // Unpack owner array into an object
+  pipeline.push({
+    $addFields: {
+      owner: { $first: "$owner" },
+    },
+  });
+
+  // 6. Pagination using mongoose aggregate pagination or manual skip/limit
+  const pageNumber = parseInt(page, 10);
+  const limitNumber = parseInt(limit, 10);
+
+  const videoAggregate = Video.aggregate(pipeline);
+
+  const options = {
+    page: pageNumber,
+    limit: limitNumber,
+  };
+
+  const videos = await Video.aggregatePaginate(videoAggregate, options);
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, videos, "Videos fetched successfully"));
 });
 
 const publishAVideo = asyncHandler(async (req, res) => {
