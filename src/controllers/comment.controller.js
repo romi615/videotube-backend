@@ -6,9 +6,78 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { Video } from "../models/video.model.js";
 
 const getVideoComments = asyncHandler(async (req, res) => {
-  //TODO: get all comments for a video
   const { videoId } = req.params;
   const { page = 1, limit = 10 } = req.query;
+
+  // 1. Validate videoId presence and format
+  if (!videoId) {
+    throw new ApiError(400, "Video ID is missing");
+  }
+
+  if (!mongoose.Types.ObjectId.isValid(videoId)) {
+    throw new ApiError(400, "Invalid Video ID format");
+  }
+
+  const pipeline = [];
+
+  // 2. Match comments belonging to the specified video
+  pipeline.push({
+    $match: {
+      video: new mongoose.Types.ObjectId(videoId),
+    },
+  });
+
+  // 3. Sort by creation date (newest comments first)
+  pipeline.push({
+    $sort: {
+      createdAt: -1,
+    },
+  });
+
+  // 4. Lookup owner/user details (joins User model for author info)
+  pipeline.push({
+    $lookup: {
+      from: "users",
+      localField: "owner", // Change to "user" if your schema uses user instead of owner
+      foreignField: "_id",
+      as: "owner",
+      pipeline: [
+        {
+          $project: {
+            username: 1,
+            fullName: 1,
+            avatar: 1,
+          },
+        },
+      ],
+    },
+  });
+
+  // Unpack the owner array into an object
+  pipeline.push({
+    $addFields: {
+      owner: { $first: "$owner" },
+    },
+  });
+
+  // 5. Pagination using mongoose-aggregate-paginate-v2
+  const pageNumber = parseInt(page, 10);
+  const limitNumber = parseInt(limit, 10);
+
+  const commentAggregate = Comment.aggregate(pipeline);
+
+  const options = {
+    page: pageNumber,
+    limit: limitNumber,
+  };
+
+  const comments = await Comment.aggregatePaginate(commentAggregate, options);
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(200, comments, "Video comments fetched successfully")
+    );
 });
 
 const addComment = asyncHandler(async (req, res) => {
