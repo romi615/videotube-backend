@@ -128,7 +128,27 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
 });
 
 const getLikedVideos = asyncHandler(async (req, res) => {
-  //TODO: get all liked videos
+  // 1. Find all like documents belonging to the logged-in user and populate the video details
+  const likedVideos = await Like.find({ likedBy: req.user?._id }).populate({
+    path: "video",
+    populate: {
+      path: "owner",
+      select: "fullname username avatar",
+    },
+  });
+
+  // 2. Return the fetched liked videos
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(200, likedVideos, "Liked videos fetched successfully")
+    );
 });
 
-export { toggleCommentLike, toggleTweetLike, toggleVideoLike, getLikedVideos };
+export {
+  toggleCommentLike,
+  toggleTweetLike,
+  toggleVideoLike,
+  getLikedVideos,
+  getLikedVideos,
+};
