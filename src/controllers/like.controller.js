@@ -145,10 +145,4 @@ const getLikedVideos = asyncHandler(async (req, res) => {
     );
 });
 
-export {
-  toggleCommentLike,
-  toggleTweetLike,
-  toggleVideoLike,
-  getLikedVideos,
-  getLikedVideos,
-};
+export { toggleCommentLike, toggleTweetLike, toggleVideoLike, getLikedVideos };
