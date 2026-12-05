@@ -27,7 +27,6 @@ const toggleSubscription = asyncHandler(async (req, res) => {
   });
 
   if (existingSubscription) {
-    // Agar pehle se subscribed hai, toh unsubscribe (delete) kar do
     await Subscription.findByIdAndDelete(existingSubscription._id);
 
     return res
@@ -36,7 +35,6 @@ const toggleSubscription = asyncHandler(async (req, res) => {
         new ApiResponse(200, { subscribed: false }, "Unsubscribed successfully")
       );
   } else {
-    // Agar subscribed nahi hai, toh new subscription create kar do
     const newSubscription = await Subscription.create({
       subscriber: userId,
       channel: channelId,
@@ -50,7 +48,6 @@ const toggleSubscription = asyncHandler(async (req, res) => {
   }
 });
 
-// controller to return subscriber list of a channel
 const getUserChannelSubscribers = asyncHandler(async (req, res) => {
   const { channelId } = req.params;
 
@@ -83,7 +80,6 @@ const getUserChannelSubscribers = asyncHandler(async (req, res) => {
       },
     },
     {
-      // Lookup ke baad array ko single object banane ke liye
       $addFields: {
         subscriber: {
           $first: "$subscriber",
@@ -103,7 +99,6 @@ const getUserChannelSubscribers = asyncHandler(async (req, res) => {
     );
 });
 
-// controller to return channel list to which user has subscribed
 const getSubscribedChannels = asyncHandler(async (req, res) => {
   const { subscriberId } = req.params;
 

@@ -9,7 +9,6 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 const toggleVideoLike = asyncHandler(async (req, res) => {
   const { videoId } = req.params;
-  //TODO: toggle like on video
 
   if (!videoId || !mongoose.Types.ObjectId.isValid(videoId)) {
     throw new ApiError(400, "Invalid or missing videoId");
@@ -50,7 +49,6 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
 
 const toggleCommentLike = asyncHandler(async (req, res) => {
   const { commentId } = req.params;
-  //TODO: toggle like on comment
 
   if (!commentId || !mongoose.Types.ObjectId.isValid(commentId)) {
     throw new ApiError(400, "Invalid or missing commentId");
@@ -91,7 +89,6 @@ const toggleCommentLike = asyncHandler(async (req, res) => {
 
 const toggleTweetLike = asyncHandler(async (req, res) => {
   const { tweetId } = req.params;
-  //TODO: toggle like on tweet
 
   if (!tweetId || !mongoose.Types.ObjectId.isValid(tweetId)) {
     throw new ApiError(400, "Invalid or missing tweetId");

@@ -21,7 +21,6 @@ const getAllVideos = asyncHandler(async (req, res) => {
 
   const pipeline = [];
 
-  // 1. Filter by userId if provided
   if (userId) {
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new ApiError(400, "Invalid userId format");
@@ -33,7 +32,6 @@ const getAllVideos = asyncHandler(async (req, res) => {
     });
   }
 
-  // 2. Search query filter (title or description)
   if (query) {
     pipeline.push({
       $match: {
@@ -45,7 +43,6 @@ const getAllVideos = asyncHandler(async (req, res) => {
     });
   }
 
-  // 3. Only fetch published videos
   pipeline.push({
     $match: {
       isPublished: true,
@@ -59,7 +56,6 @@ const getAllVideos = asyncHandler(async (req, res) => {
     $sort: sortCriteria,
   });
 
-  // 5. Lookup owner details
   pipeline.push({
     $lookup: {
       from: "users",
@@ -78,14 +74,12 @@ const getAllVideos = asyncHandler(async (req, res) => {
     },
   });
 
-  // Unpack owner array into an object
   pipeline.push({
     $addFields: {
       owner: { $first: "$owner" },
     },
   });
 
-  // 6. Pagination using mongoose aggregate pagination or manual skip/limit
   const pageNumber = parseInt(page, 10);
   const limitNumber = parseInt(limit, 10);
 
@@ -263,14 +257,12 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid video ID format");
   }
 
-  // 1. Video dhoondo
   const video = await Video.findById(videoId);
 
   if (!video) {
     throw new ApiError(404, "Video not found");
   }
 
-  // 2. Ownership check
   if (video.owner.toString() !== req.user?._id.toString()) {
     throw new ApiError(
       403,
@@ -278,7 +270,6 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
     );
   }
 
-  // 3. Status ko toggle kar do (true ko false, false ko true)
   video.isPublished = !video.isPublished;
 
   // 4. Save changes to DB

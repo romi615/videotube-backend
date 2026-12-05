@@ -13,12 +13,10 @@ const getChannelStats = asyncHandler(async (req, res) => {
     throw new ApiError(401, "Unauthorized request");
   }
 
-  // 1. Get total subscribers count
   const totalSubscribers = await Subscription.countDocuments({
     channel: new mongoose.Types.ObjectId(userId),
   });
 
-  // 2. Get total videos and total views using aggregation
   const videoStats = await Video.aggregate([
     {
       $match: {
@@ -37,7 +35,6 @@ const getChannelStats = asyncHandler(async (req, res) => {
   const totalVideos = videoStats[0]?.totalVideos || 0;
   const totalViews = videoStats[0]?.totalViews || 0;
 
-  // 3. Get total likes on all videos owned by the user
   const userVideos = await Video.find({ owner: userId }).select("_id");
   const videoIds = userVideos.map((video) => video._id);
 
@@ -45,7 +42,6 @@ const getChannelStats = asyncHandler(async (req, res) => {
     video: { $in: videoIds },
   });
 
-  // 4. Compile all stats into an object
   const channelStats = {
     totalSubscribers,
     totalVideos,
@@ -69,7 +65,6 @@ const getChannelVideos = asyncHandler(async (req, res) => {
     sortType = "desc",
   } = req.query;
 
-  // 1. Validate channelId presence and format
   if (!channelId) {
     throw new ApiError(400, "Channel ID is missing");
   }
@@ -80,7 +75,6 @@ const getChannelVideos = asyncHandler(async (req, res) => {
 
   const pipeline = [];
 
-  // 2. Match videos belonging to the specified channel
   pipeline.push({
     $match: {
       owner: new mongoose.Types.ObjectId(channelId),
@@ -88,14 +82,12 @@ const getChannelVideos = asyncHandler(async (req, res) => {
     },
   });
 
-  // 3. Dynamic sorting stage
   const sortCriteria = {};
   sortCriteria[sortBy] = sortType === "asc" ? 1 : -1;
   pipeline.push({
     $sort: sortCriteria,
   });
 
-  // 4. Lookup owner details (joins User model for channel info)
   pipeline.push({
     $lookup: {
       from: "users",
@@ -114,14 +106,12 @@ const getChannelVideos = asyncHandler(async (req, res) => {
     },
   });
 
-  // Unpack the owner array into an object
   pipeline.push({
     $addFields: {
       owner: { $first: "$owner" },
     },
   });
 
-  // 5. Pagination using mongoose-aggregate-paginate-v2
   const pageNumber = parseInt(page, 10);
   const limitNumber = parseInt(limit, 10);
 
