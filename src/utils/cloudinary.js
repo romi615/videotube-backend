@@ -11,20 +11,22 @@ const uploadOnCloudinary = async (localFilePath) => {
   try {
     if (!localFilePath) return null;
 
-    // upload the file to cloudinary
     const response = await cloudinary.uploader.upload(localFilePath, {
       resource_type: "auto",
     });
 
-    // file has been uploaded successfully
-    console.log("file is uploaded on cloudinary", response.url);
+    if (fs.existsSync(localFilePath)) {
+      fs.unlinkSync(localFilePath);
+    }
 
-    // Remove local file after successful upload
-    fs.unlinkSync(localFilePath);
     return response;
   } catch (error) {
-    console.log("error", error);
-    fs.unlinkSync(localFilePath);
+    console.log("Cloudinary upload failed:", error);
+
+    if (fs.existsSync(localFilePath)) {
+      fs.unlinkSync(localFilePath);
+    }
+
     return null;
   }
 };
@@ -34,7 +36,7 @@ const deleteFromCloudinary = async (publicId, resourceType = "image") => {
     if (!publicId) return null;
 
     const result = await cloudinary.uploader.destroy(publicId, {
-      resource_type: resourceType, // Agar video hai toh "video" pass karna padega
+      resource_type: resourceType,
     });
 
     return result;
