@@ -119,6 +119,109 @@ Base URL: `/api/v1`
 
 ---
 
+## API Endpoints
+
+- **Base URL:** `http://localhost:8000/api/v1` (Apne actual server port ya deployed URL se update karein)
+- **Postman Collection:** [Postman Collection](./postman/collection.json)
+- **Authentication:** Protected endpoints ke liye header mein `Authorization: Bearer <access_token>` bhejein. Media upload routes (`avatar`, `coverImage`, `videoFile`, `thumbnail`) mein `multipart/form-data` use karein.
+
+### 1. Healthcheck
+
+| Method | Endpoint       | Auth | Description              |
+| :----- | :------------- | :--- | :----------------------- |
+| `GET`  | `/healthcheck` | No   | Verify API server status |
+
+### 2. Users (`/users`)
+
+| Method  | Endpoint                 | Auth         | Description                                                              |
+| :------ | :----------------------- | :----------- | :----------------------------------------------------------------------- |
+| `POST`  | `/users/register`        | No           | Register user with avatar & optional cover image (`multipart/form-data`) |
+| `POST`  | `/users/login`           | No           | Login user and issue access & refresh tokens                             |
+| `POST`  | `/users/logout`          | Yes          | Logout user and clear refresh token                                      |
+| `POST`  | `/users/refresh-token`   | No/Cookie    | Refresh expired access token using refresh token                         |
+| `POST`  | `/users/change-password` | Yes          | Change current account password                                          |
+| `GET`   | `/users/current-user`    | Yes          | Fetch logged-in user details                                             |
+| `PATCH` | `/users/update-account`  | Yes          | Update full name or email                                                |
+| `PATCH` | `/users/avatar`          | Yes          | Update user avatar image                                                 |
+| `PATCH` | `/users/cover-image`     | Yes          | Update user cover image                                                  |
+| `GET`   | `/users/c/:username`     | Optional/Yes | Fetch channel profile and subscriber info by username                    |
+| `GET`   | `/users/history`         | Yes          | Fetch user watch history                                                 |
+
+### 3. Videos (`/videos`)
+
+| Method   | Endpoint                          | Auth         | Description                                                                                        |
+| :------- | :-------------------------------- | :----------- | :------------------------------------------------------------------------------------------------- |
+| `GET`    | `/videos`                         | Optional/Yes | Fetch paginated/filtered list of videos (`page`, `limit`, `query`, `sortBy`, `sortType`, `userId`) |
+| `POST`   | `/videos`                         | Yes          | Upload video file & thumbnail with title and description                                           |
+| `GET`    | `/videos/:videoId`                | Optional/Yes | Fetch video details by ID                                                                          |
+| `PATCH`  | `/videos/:videoId`                | Yes          | Update video title, description, or thumbnail                                                      |
+| `DELETE` | `/videos/:videoId`                | Yes          | Delete video by ID                                                                                 |
+| `PATCH`  | `/videos/toggle/publish/:videoId` | Yes          | Toggle video publish/unpublish status                                                              |
+
+### 4. Comments (`/comments`)
+
+| Method   | Endpoint                 | Auth         | Description                                            |
+| :------- | :----------------------- | :----------- | :----------------------------------------------------- |
+| `GET`    | `/comments/:videoId`     | Optional/Yes | Fetch paginated comments for a video (`page`, `limit`) |
+| `POST`   | `/comments/:videoId`     | Yes          | Add a comment on a video                               |
+| `PATCH`  | `/comments/c/:commentId` | Yes          | Update an existing comment                             |
+| `DELETE` | `/comments/c/:commentId` | Yes          | Delete a comment                                       |
+
+### 5. Likes (`/likes`)
+
+| Method | Endpoint                     | Auth | Description                                  |
+| :----- | :--------------------------- | :--- | :------------------------------------------- |
+| `POST` | `/likes/toggle/v/:videoId`   | Yes  | Toggle like on a video                       |
+| `POST` | `/likes/toggle/c/:commentId` | Yes  | Toggle like on a comment                     |
+| `POST` | `/likes/toggle/t/:tweetId`   | Yes  | Toggle like on a tweet                       |
+| `GET`  | `/likes/videos`              | Yes  | Fetch all videos liked by the logged-in user |
+
+### 6. Subscriptions (`/subscriptions`)
+
+| Method | Endpoint                         | Auth | Description                               |
+| :----- | :------------------------------- | :--- | :---------------------------------------- |
+| `POST` | `/subscriptions/c/:channelId`    | Yes  | Subscribe or unsubscribe to a channel     |
+| `GET`  | `/subscriptions/c/:channelId`    | Yes  | Get list of subscribers for a channel     |
+| `GET`  | `/subscriptions/u/:subscriberId` | Yes  | Get list of channels subscribed by a user |
+
+### 7. Playlists (`/playlists`)
+
+| Method   | Endpoint                                 | Auth | Description                                   |
+| :------- | :--------------------------------------- | :--- | :-------------------------------------------- |
+| `POST`   | `/playlists`                             | Yes  | Create a new playlist                         |
+| `GET`    | `/playlists/user/:userId`                | Yes  | Fetch playlists belonging to a user           |
+| `GET`    | `/playlists/:playlistId`                 | Yes  | Fetch details and videos of a single playlist |
+| `PATCH`  | `/playlists/:playlistId`                 | Yes  | Update playlist name or description           |
+| `DELETE` | `/playlists/:playlistId`                 | Yes  | Delete a playlist                             |
+| `PATCH`  | `/playlists/add/:videoId/:playlistId`    | Yes  | Add a video to a playlist                     |
+| `PATCH`  | `/playlists/remove/:videoId/:playlistId` | Yes  | Remove a video from a playlist                |
+
+### 8. Tweets (`/tweets`)
+
+| Method   | Endpoint               | Auth | Description                            |
+| :------- | :--------------------- | :--- | :------------------------------------- |
+| `POST`   | `/tweets`              | Yes  | Create a new community tweet/post      |
+| `GET`    | `/tweets/user/:userId` | Yes  | Fetch tweets posted by a specific user |
+| `PATCH`  | `/tweets/:tweetId`     | Yes  | Update an existing tweet               |
+| `DELETE` | `/tweets/:tweetId`     | Yes  | Delete a tweet                         |
+
+### 9. Dashboard (`/dashboard`)
+
+| Method | Endpoint            | Auth | Description                                                   |
+| :----- | :------------------ | :--- | :------------------------------------------------------------ |
+| `GET`  | `/dashboard/stats`  | Yes  | Fetch channel stats (total videos, views, subscribers, likes) |
+| `GET`  | `/dashboard/videos` | Yes  | Fetch all videos uploaded by the channel owner                |
+
+### Sample Request & Response
+
+- **Login Request (`POST /api/v1/users/login`):**
+  ```json
+  {
+    "email": "creator@example.com",
+    "password": "YourPassword123"
+  }
+  ```
+
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/yourusername/videotube-backend/issues).

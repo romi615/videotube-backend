@@ -1,0 +1,1059 @@
+{
+  "info": {
+    "_postman_id": "5f2fbf11-d23a-462b-bfa8-41cbd9c3a3eb",
+    "name": "videotubebackend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51413273"
+  },
+  "item": [
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "fullname",
+                  "value": "tony stark",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "tonystark111@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "tonystark111",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "123456789",
+                  "type": "text"
+                },
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1f25b3-e08d-4cf0-80f4-d3d55d961d1f"
+                  ]
+                },
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1f25b7-0bfa-46b0-9070-bb556a1fc235"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{server}}/users/register",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"tonystark111\",\r\n    \"password\":\"123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/login",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"romi123@gmail.com\",\r\n    \"password\":\"0123456789\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/logout",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh-token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/refresh-token",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "refresh-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change-password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"oldPassword\":\"0123456789\",\r\n    \"newPassword\":\"9876543210\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/change-password",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "current-user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"romimawandia615@gmail.com\",\r\n    \"password\":\"1234567890\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/current-user",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "current-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-account",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullname\": \"raman gupta\",\r\n  \"email\": \"ramangupta123@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/update-account",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "update-account"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "avatar",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1b594a-6fb7-4280-b73b-33606f7c3fde"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{server}}/users/avatar",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "avatar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cover-image",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1b594e-b193-4100-a980-7dcd4c7a5804"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{server}}/users/cover-image",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "cover-image"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "channel-profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/c/romi123",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "c",
+                "romi123"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/users/history",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "users",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "item": [
+        {
+          "name": "get-video-by-id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{server}}/videos/6b0e8f34d37015e3d53795e7",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "videos",
+                "6b0e8f34d37015e3d53795e7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "publish-video",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "videoFile",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1d679b-044e-4cd0-ae0e-be82a9338113"
+                  ]
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1d679e-08dc-43d0-8666-3b7f73676c0b"
+                  ]
+                },
+                {
+                  "key": "title",
+                  "value": "backend video",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "this is first backend video",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{server}}/videos/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "videos",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-video",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "frontend video",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "this is the first frontend video",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{server}}/videos/6b17dfffb2726c394e378e94",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "videos",
+                "6b17dfffb2726c394e378e94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete-video",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{server}}/videos/6b17dfffb2726c394e378e94",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "videos",
+                "6b17dfffb2726c394e378e94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "toggle-publish-status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "videoFile",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1d679b-044e-4cd0-ae0e-be82a9338113"
+                  ]
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1d679e-08dc-43d0-8666-3b7f73676c0b"
+                  ]
+                },
+                {
+                  "key": "title",
+                  "value": "backend video",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "this is first backend video",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{server}}/videos/toggle/publish/6b17dfffb2726c394e378e94",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "videos",
+                "toggle",
+                "publish",
+                "6b17dfffb2726c394e378e94"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "subscription",
+      "item": [
+        {
+          "name": "subscribed-channels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "{{server}}/subscription/c/6b17ddd72377ebe7b251d631",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "subscription",
+                "c",
+                "6b17ddd72377ebe7b251d631"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "toggle-subscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/subscription/c/6aed60b76786a1117c60ccb1",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "subscription",
+                "c",
+                "6aed60b76786a1117c60ccb1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "comment",
+      "item": [
+        {
+          "name": "add-comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"content\":\"i like this video\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/comment/6b17dfffb2726c394e378e94",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "comment",
+                "6b17dfffb2726c394e378e94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-comment",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"content\":\"i dont like this video\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/comment/c/6b17e1bf8e387e3f67f3032f",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "comment",
+                "c",
+                "6b17e1bf8e387e3f67f3032f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete-comment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/comment/c/6b17e1bf8e387e3f67f3032f",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "comment",
+                "c",
+                "6b17e1bf8e387e3f67f3032f"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "tweet",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"content\":\"this is a good project\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/tweet/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "tweet",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/tweet/user/6b17ddd72377ebe7b251d631",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "tweet",
+                "user",
+                "6b17ddd72377ebe7b251d631"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"this is my first updated tweet!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/tweet/6b17e1d98e387e3f67f30330",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "tweet",
+                "6b17e1d98e387e3f67f30330"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/tweet/6af7ecdaec8c2a6383c37337",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "tweet",
+                "6af7ecdaec8c2a6383c37337"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "like",
+      "item": [
+        {
+          "name": "video",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/like/toggle/v/6b17dfffb2726c394e378e94",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "like",
+                "toggle",
+                "v",
+                "6b17dfffb2726c394e378e94"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/like/toggle/c/6b17e1bf8e387e3f67f3032f",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "like",
+                "toggle",
+                "c",
+                "6b17e1bf8e387e3f67f3032f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "tweet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/like/toggle/t/6b17e1d98e387e3f67f30330",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "like",
+                "toggle",
+                "t",
+                "6b17e1d98e387e3f67f30330"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "playlist",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"podcast\",\r\n    \"description\":\"i love raj shamani podcast\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/playlist/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-user-playlists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/playlist/user/6b17e2748e387e3f67f30334",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                "user",
+                "6b17e2748e387e3f67f30334"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-user-playlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/playlist/6b17e2748e387e3f67f30334",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                "6b17e2748e387e3f67f30334"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/playlist/6b17e2748e387e3f67f30334",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                "6b17e2748e387e3f67f30334"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"bollywood music\",\r\n    \"description\":\"this is my fav bollywood playlist\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/playlist/6b17e2748e387e3f67f30334",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                "6b17e2748e387e3f67f30334"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add-video",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/playlist/add/6af948a4b503a43e5be6ffb8/6b0412981b49721a8472dd20",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                "add",
+                "6af948a4b503a43e5be6ffb8",
+                "6b0412981b49721a8472dd20"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "remove-video",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{server}}/playlist/remove/6af948a4b503a43e5be6ffb8/6b0412981b49721a8472dd20",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "playlist",
+                "remove",
+                "6af948a4b503a43e5be6ffb8",
+                "6b0412981b49721a8472dd20"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "healthcheck",
+      "item": [
+        {
+          "name": "healthcheck",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{server}}/healthcheck/",
+              "host": [
+                "{{server}}"
+              ],
+              "path": [
+                "healthcheck",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
