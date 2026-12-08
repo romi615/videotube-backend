@@ -122,7 +122,7 @@ Base URL: `/api/v1`
 ## API Endpoints
 
 - **Base URL:** `http://localhost:8000/api/v1` (Apne actual server port ya deployed URL se update karein)
-- **Postman Collection:** [Postman Collection](./postman/collection.json)
+- **Postman Collection:** [Postman Collection](./postman/postman_collection.json)
 - **Authentication:** Protected endpoints ke liye header mein `Authorization: Bearer <access_token>` bhejein. Media upload routes (`avatar`, `coverImage`, `videoFile`, `thumbnail`) mein `multipart/form-data` use karein.
 
 ### 1. Healthcheck
