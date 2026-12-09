@@ -2,13 +2,9 @@ import mongoose, { Schema } from "mongoose";
 
 const playlistSchema = new Schema(
   {
-    name: {
-      type: String,
-      required: true,
-    },
-    description: {
-      type: String,
-      required: true,
+    owner: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
     },
     videos: [
       {
@@ -16,9 +12,13 @@ const playlistSchema = new Schema(
         ref: "Video",
       },
     ],
-    owner: {
-      type: Schema.Types.ObjectId,
-      ref: "User",
+    name: {
+      type: String,
+      required: true,
+    },
+    description: {
+      type: String,
+      required: true,
     },
   },
   { timestamps: true }
